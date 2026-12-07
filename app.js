@@ -33,13 +33,13 @@ function startMusic() {
       music.volume = Math.min(0.72, music.volume + 0.04);
       if (music.volume >= 0.72) window.clearInterval(musicFade);
     }, 140);
-    soundToggle.textContent = '♪';
+    soundToggle.textContent = '♫ Music';
     soundToggle.setAttribute('aria-label', 'Mute background music');
     soundToggle.title = 'Mute background music';
   }).catch(() => {
-    soundToggle.textContent = '×';
-    soundToggle.setAttribute('aria-label', 'Music could not be played');
-    soundToggle.title = 'Music could not be played';
+    soundToggle.textContent = '♫ Music';
+    soundToggle.setAttribute('aria-label', 'Play background music');
+    soundToggle.title = 'Tap to play background music';
   });
 }
 
@@ -49,14 +49,14 @@ soundToggle.addEventListener('click', () => {
     return;
   }
   music.pause();
-  soundToggle.textContent = '♫';
+  soundToggle.textContent = '♫ Music';
   soundToggle.setAttribute('aria-label', 'Play background music');
   soundToggle.title = 'Play background music';
 });
 
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) music.pause();
-  else if (document.body.classList.contains('invitation-open') && soundToggle.textContent === '♪') music.play().catch(() => {});
+  else if (document.body.classList.contains('invitation-open') && soundToggle.textContent.startsWith('♫')) music.play().catch(() => {});
 });
 
 const cover = $('#bookCover');
