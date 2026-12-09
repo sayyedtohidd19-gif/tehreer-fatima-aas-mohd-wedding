@@ -18,7 +18,7 @@ function openBook() {
   $('#book').classList.add('is-open');
   document.body.classList.add('invitation-open');
   startMusic();
-  window.setTimeout(() => $('#bookCover').classList.add('is-open'), 900);
+  window.setTimeout(() => $('#bookCover').classList.add('is-open'), 420);
 }
 
 const music = $('#backgroundMusic');
